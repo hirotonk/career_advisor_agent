@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Advisor</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="brand-name">Career Advisor</div>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-view="profile">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile Info</span>
+                </li>
+                <li class="nav-item" data-view="resume">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Resume Builder</span>
+                </li>
+                <li class="nav-item" data-view="consultation">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Consultation</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Profile View -->
+            <section id="profile-view" class="view-section active">
+                <header class="section-header">
+                    <h1>Career Profile</h1>
+                    <p>Provide your career information to get started.</p>
+                </header>
+                <div class="content-card glass-panel">
+                    <h2>Upload Information</h2>
+                    <div class="upload-options">
+                        <div class="upload-box local-upload">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <h3>Local File Upload</h3>
+                            <p>Upload PDF, Word, or Text files.</p>
+                            <input type="file" id="file-input" style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Select File</button>
+                        </div>
+                        <div class="upload-divider"><span>OR</span></div>
+                        <div class="upload-box drive-upload">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <h3>Google Drive</h3>
+                            <p>Provide a link to your document.</p>
+                            <input type="text" id="drive-link" class="input-field" placeholder="Paste Google Drive Link here...">
+                            <button class="btn btn-secondary" id="drive-submit-btn">Fetch Data</button>
+                        </div>
+                    </div>
+                    <div id="upload-status" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Resume View -->
+            <section id="resume-view" class="view-section">
+                <header class="section-header">
+                    <h1>Resume Builder</h1>
+                    <p>Generate optimized resumes and work histories.</p>
+                </header>
+                <div class="resume-container">
+                    <div class="resume-controls glass-panel">
+                        <h3>Configuration</h3>
+                        <div class="form-group">
+                            <label>Target Role</label>
+                            <input type="text" id="target-role" class="input-field" placeholder="e.g. Frontend Developer">
+                        </div>
+                        <button class="btn btn-primary" id="generate-resume-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Resume</button>
+                        <button class="btn btn-secondary" id="generate-history-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Work History</button>
+                    </div>
+                    <div class="resume-preview glass-panel">
+                        <div class="preview-header">
+                            <h3>Preview</h3>
+                            <button class="btn btn-outline" id="download-btn" disabled><i class="fa-solid fa-download"></i> Download</button>
+                        </div>
+                        <div id="document-preview-content" class="document-content">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-file-circle-question"></i>
+                                <p>No document generated yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consultation View -->
+            <section id="consultation-view" class="view-section">
+                <header class="section-header">
+                    <h1>Career Consultation</h1>
+                    <p>Discuss your career path or match with specific jobs.</p>
+                </header>
+                <div class="chat-container glass-panel">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="message-bubble">
+                                Hello! I'm your AI Career Advisor. You can ask me about your career path, or paste a job description here to see how well you match!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <textarea id="chat-input" class="input-field" placeholder="Type your message or paste a job description..."></textarea>
+                        <button class="btn btn-primary icon-btn" id="send-chat-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
