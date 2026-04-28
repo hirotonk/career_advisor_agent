@@ -11,6 +11,11 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -23,15 +28,19 @@
             <ul class="nav-links">
                 <li class="nav-item active" data-view="profile">
                     <i class="fa-solid fa-user"></i>
-                    <span>Profile Info</span>
+                    <span data-i18n="nav_profile">Profile Info</span>
                 </li>
                 <li class="nav-item" data-view="resume">
                     <i class="fa-solid fa-file-lines"></i>
-                    <span>Resume Builder</span>
+                    <span data-i18n="nav_resume">Resume Builder</span>
                 </li>
                 <li class="nav-item" data-view="consultation">
                     <i class="fa-solid fa-comments"></i>
-                    <span>Consultation</span>
+                    <span data-i18n="nav_consultation">Consultation</span>
+                </li>
+                <li class="nav-item" data-view="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span data-i18n="nav_settings">Settings</span>
                 </li>
             </ul>
         </nav>
@@ -41,57 +50,68 @@
             <!-- Profile View -->
             <section id="profile-view" class="view-section active">
                 <header class="section-header">
-                    <h1>Career Profile</h1>
-                    <p>Provide your career information to get started.</p>
+                    <h1 data-i18n="prof_title">Career Profile</h1>
+                    <p data-i18n="prof_desc">Provide your career information to get started.</p>
                 </header>
                 <div class="content-card glass-panel">
-                    <h2>Upload Information</h2>
+                    <h2 data-i18n="prof_upload_title">Upload Information</h2>
                     <div class="upload-options">
                         <div class="upload-box local-upload">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <h3>Local File Upload</h3>
-                            <p>Upload PDF, Word, or Text files.</p>
+                            <h3 data-i18n="prof_local_title">Local File Upload</h3>
+                            <p data-i18n="prof_local_desc">Upload PDF, Word, or Text files.</p>
                             <input type="file" id="file-input" style="display: none;">
-                            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Select File</button>
+                            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()"><span data-i18n="prof_select_btn">Select File</span></button>
                         </div>
-                        <div class="upload-divider"><span>OR</span></div>
+                        <div class="upload-divider"><span data-i18n="prof_or">OR</span></div>
                         <div class="upload-box drive-upload">
                             <i class="fa-brands fa-google-drive"></i>
-                            <h3>Google Drive</h3>
-                            <p>Provide a link to your document.</p>
-                            <input type="text" id="drive-link" class="input-field" placeholder="Paste Google Drive Link here...">
-                            <button class="btn btn-secondary" id="drive-submit-btn">Fetch Data</button>
+                            <h3 data-i18n="prof_drive_title">Google Drive</h3>
+                            <p data-i18n="prof_drive_desc">Provide a link to your document.</p>
+                            <input type="text" id="drive-link" class="input-field" data-i18n-placeholder="prof_drive_placeholder" placeholder="Paste Google Drive Link here...">
+                            <button class="btn btn-secondary" id="drive-submit-btn"><span data-i18n="prof_fetch_btn">Fetch Data</span></button>
                         </div>
                     </div>
                     <div id="upload-status" class="status-message"></div>
+                    <div class="disclaimer-text" style="font-size: 0.85em; color: var(--text-muted); margin-top: 15px; text-align: center;">
+                        <i class="fa-solid fa-shield-halved"></i> <span data-i18n="prof_disclaimer">Data is processed locally and sent to the API securely. It is not stored on our servers nor used to train AI models.</span>
+                    </div>
+
+                    <div id="preview-area" class="preview-area" style="display: none; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                        <h3 data-i18n="prof_preview_title">Review & Edit Career Data</h3>
+                        <div id="masking-summary" class="alert-box success-alert" style="display: none;"></div>
+                        <div id="masking-suggestion" class="alert-box warning-alert" style="display: none;"></div>
+                        <textarea id="career-text-preview" class="input-field" style="height: 200px; margin-bottom: 10px; resize: vertical;"></textarea>
+                        <button class="btn btn-primary" id="confirm-save-btn" style="width: 100%;"><i class="fa-solid fa-check"></i> <span data-i18n="prof_confirm_btn">Confirm & Save Data</span></button>
+                    </div>
                 </div>
             </section>
 
             <!-- Resume View -->
             <section id="resume-view" class="view-section">
                 <header class="section-header">
-                    <h1>Resume Builder</h1>
-                    <p>Generate optimized resumes and work histories.</p>
+                    <h1 data-i18n="res_title">Resume Builder</h1>
+                    <p data-i18n="res_desc">Generate optimized resumes and work histories.</p>
                 </header>
                 <div class="resume-container">
                     <div class="resume-controls glass-panel">
-                        <h3>Configuration</h3>
+                        <h3 data-i18n="res_config">Configuration</h3>
                         <div class="form-group">
-                            <label>Target Role</label>
-                            <input type="text" id="target-role" class="input-field" placeholder="e.g. Frontend Developer">
+                            <label data-i18n="res_target">Target Role</label>
+                            <input type="text" id="target-role" class="input-field" data-i18n-placeholder="res_target_placeholder" placeholder="e.g. Frontend Developer">
                         </div>
-                        <button class="btn btn-primary" id="generate-resume-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Resume</button>
-                        <button class="btn btn-secondary" id="generate-history-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Work History</button>
+                        <button class="btn btn-primary" id="generate-resume-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="res_gen_resume">Generate Resume</span></button>
+                        <button class="btn btn-secondary" id="generate-history-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="res_gen_history">Generate Work History</span></button>
                     </div>
                     <div class="resume-preview glass-panel">
                         <div class="preview-header">
-                            <h3>Preview</h3>
-                            <button class="btn btn-outline" id="download-btn" disabled><i class="fa-solid fa-download"></i> Download</button>
+                            <h3 data-i18n="res_preview">Preview</h3>
+                            <button class="btn btn-outline" id="download-btn" disabled><i class="fa-solid fa-download"></i> <span data-i18n="res_download">Download</span></button>
                         </div>
                         <div id="document-preview-content" class="document-content">
                             <div class="empty-state">
                                 <i class="fa-solid fa-file-circle-question"></i>
-                                <p>No document generated yet.</p>
+                                <p data-i18n="res_empty">No document generated yet.</p>
                             </div>
                         </div>
                     </div>
@@ -101,22 +121,89 @@
             <!-- Consultation View -->
             <section id="consultation-view" class="view-section">
                 <header class="section-header">
-                    <h1>Career Consultation</h1>
-                    <p>Discuss your career path or match with specific jobs.</p>
+                    <h1 data-i18n="cons_title">Career Consultation</h1>
+                    <p data-i18n="cons_desc">Discuss your career path or match with specific jobs.</p>
                 </header>
                 <div class="chat-container glass-panel">
                     <div class="chat-messages" id="chat-messages">
                         <div class="message ai-message">
                             <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
-                            <div class="message-bubble">
+                            <div class="message-bubble" data-i18n="cons_init_msg">
                                 Hello! I'm your AI Career Advisor. You can ask me about your career path, or paste a job description here to see how well you match!
                             </div>
                         </div>
                     </div>
                     <div class="chat-input-area">
-                        <textarea id="chat-input" class="input-field" placeholder="Type your message or paste a job description..."></textarea>
+                        <textarea id="chat-input" class="input-field" data-i18n-placeholder="cons_placeholder" placeholder="Type your message or paste a job description..."></textarea>
                         <button class="btn btn-primary icon-btn" id="send-chat-btn"><i class="fa-solid fa-paper-plane"></i></button>
                     </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view-section">
+                <header class="section-header">
+                    <h1 data-i18n="set_title">Settings</h1>
+                    <p data-i18n="set_desc">Configure your AI provider and API keys.</p>
+                </header>
+                <div class="settings-container glass-panel">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="app-language"><strong data-i18n="set_lang">Language</strong></label>
+                        <select id="app-language" class="input-field" style="margin-top: 5px;">
+                            <option value="ja">日本語</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="llm-provider"><strong data-i18n="set_provider">Select AI Provider</strong></label>
+                        <select id="llm-provider" class="input-field" style="margin-top: 5px;">
+                            <option value="gemini">Google Gemini</option>
+                            <option value="openai">OpenAI (ChatGPT)</option>
+                            <option value="claude">Anthropic Claude</option>
+                        </select>
+                    </div>
+
+                    <div class="api-keys-section">
+                        <h3 data-i18n="set_api_keys">API Keys</h3>
+                        <p style="font-size: 0.9em; margin-bottom: 15px; color: var(--text-muted);" data-i18n="set_api_desc">Keys are stored locally in your browser and are not sent to any backend server.</p>
+                        
+                        <div class="form-group provider-key-group" id="group-gemini" style="margin-bottom: 15px;">
+                            <label data-i18n="set_gemini_key">Gemini API Key</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="password" id="api-key-gemini" class="input-field" placeholder="AIzaSy...">
+                                <button class="btn btn-secondary clear-btn" data-target="api-key-gemini" data-i18n="set_clear_btn">Clear</button>
+                            </div>
+                            <label data-i18n="set_gemini_model" style="margin-top: 10px; display: block;">Gemini Model Name</label>
+                            <input type="text" id="model-gemini" class="input-field" value="gemini-2.0-flash">
+                        </div>
+
+                        <div class="form-group provider-key-group" id="group-openai" style="margin-bottom: 15px;">
+                            <label data-i18n="set_openai_key">OpenAI API Key</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="password" id="api-key-openai" class="input-field" placeholder="sk-...">
+                                <button class="btn btn-secondary clear-btn" data-target="api-key-openai" data-i18n="set_clear_btn">Clear</button>
+                            </div>
+                            <label data-i18n="set_openai_model" style="margin-top: 10px; display: block;">OpenAI Model Name</label>
+                            <input type="text" id="model-openai" class="input-field" value="gpt-4o-mini">
+                        </div>
+
+                        <div class="form-group provider-key-group" id="group-claude" style="margin-bottom: 15px;">
+                            <label>Claude API Key</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="password" id="api-key-claude" class="input-field" placeholder="sk-ant-...">
+                                <button class="btn btn-secondary clear-btn" data-target="api-key-claude" data-i18n="set_clear_btn">Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="help-text-box" style="margin-top: 20px; font-size: 0.85em; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                            <strong data-i18n="set_help_title">How to verify or manually clear Local Storage:</strong><br>
+                            <span data-i18n="set_help_desc">Open Developer Tools (F12 or Cmd+Option+I) > Go to "Application" (Chrome) or "Storage" (Safari) > Local Storage. You can directly view and delete your keys there.</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="save-settings-btn" style="margin-top: 10px;"><i class="fa-solid fa-save"></i> <span data-i18n="set_save">Save Settings</span></button>
+                    <div id="settings-status" class="status-message"></div>
                 </div>
             </section>
         </main>

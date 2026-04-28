@@ -445,3 +445,30 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.3);
 }
+
+/* Alerts and Privacy Messages */
+.alert-box {
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border-left: 4px solid;
+}
+
+.success-alert {
+    background-color: rgba(46, 204, 113, 0.1);
+    border-left-color: var(--success-color, #2ecc71);
+    color: var(--success-color, #2ecc71);
+}
+
+.warning-alert {
+    background-color: rgba(243, 156, 18, 0.1);
+    border-left-color: #f39c12;
+    color: #f39c12;
+}
+
+.clear-btn {
+    padding: 0 15px;
+    white-space: nowrap;
+}
